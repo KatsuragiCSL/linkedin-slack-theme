@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="lst-boot lst-theme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>#general | Acme Engineering - Slack</title>
+    <link rel="stylesheet" href="slack.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f4f2ee;
+        color: #191919;
+      }
+      .demo-hidden {
+        display: none !important;
+      }
+      .demo-banner {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: #0a66c2;
+        color: #ffffff;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .demo-banner button {
+        background: #4a154b;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 6px;
+        padding: 8px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mock-li-layout {
+        max-width: 960px;
+        margin: 24px auto;
+        padding: 0 16px;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 20px;
+      }
+      .mock-card {
+        background: #ffffff;
+        border: 1px solid #e0dfdc;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .mock-card h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+      .mock-meta {
+        font-size: 12px;
+        color: #666666;
+        margin-bottom: 8px;
+      }
+      .mock-desc {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="demo-restore-bar" class="demo-banner demo-hidden">
+      <div>
+        <strong>Original LinkedIn View (Mock Demo)</strong> — Click to snap back into Slack stealth mode.
+      </div>
+      <button id="demo-enable-btn">Enable Slack Camouflage</button>
+    </div>
+
+    <!-- Underlying mock LinkedIn DOM parsed directly by the real extension parser -->
+    <div class="mock-li-layout">
+      <section id="mock-feed-list">
+        <h2>LinkedIn Feed (Mock DOM)</h2>
+
+        <article class="mock-card" data-lst-post data-urn="urn:li:activity:7201001">
+          <h3><span data-lst-author>Elena Rostova</span></h3>
+          <div class="mock-meta">
+            <span data-lst-headline>Staff Systems Engineer at CloudScale</span> ·
+            <span data-lst-time>18m</span>
+          </div>
+          <p data-lst-body>
+            Today I deleted 4,200 lines of custom retry middleware and replaced it with a 40-line state machine. P99 tail latency dropped by 38% and nobody has to debug three layers of decorators anymore.
+          </p>
+          <img
+            data-lst-media
+            width="480"
+            alt="Latency chart screenshot"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='220'%3E%3Crect width='480' height='220' fill='%231e293b'/%3E%3Ctext x='24' y='44' fill='%2394a3b8' font-family='monospace' font-size='15'%3Ep99 Latency (ms) — Before vs After%3C/text%3E%3Cpolyline points='30,170 110,165 190,158 260,85 350,82 440,78' fill='none' stroke='%232bac76' stroke-width='4'/%3E%3C/svg%3E"
+          />
+          <div class="mock-meta">
+            <span data-lst-likes>412</span> likes · <span data-lst-comments>39</span> comments
+          </div>
+          <button data-lst-like-btn aria-pressed="false">Like</button>
+        </article>
+
+        <article class="mock-card" data-lst-post data-urn="urn:li:activity:7201002">
+          <h3><span data-lst-author>Devon Brooks</span></h3>
+          <div class="mock-meta">
+            <span data-lst-headline>Founder &amp; CTO · Hiring Senior Rust/TS Engineers</span> ·
+            <span data-lst-time>1h</span>
+          </div>
+          <p data-lst-body>
+            Here is what losing my hotel keycard at 2 AM taught me about B2B SaaS distributed consensus:
+            1. Always have a backup quorum.
+            2. Never rely on a single front-desk leader node.
+            3. Agree? Thoughts?
+          </p>
+          <div class="mock-meta">
+            <span data-lst-likes>1,204</span> likes · <span data-lst-comments>188</span> comments
+          </div>
+          <button data-lst-like-btn aria-pressed="false">Like</button>
+        </article>
+
+        <article class="mock-card" data-lst-post data-urn="urn:li:activity:7201003">
+          <h3><span data-lst-author>Hana Takahashi</span></h3>
+          <div class="mock-meta">
+            <span data-lst-headline>Security Researcher · Browser Internals</span> ·
+            <span data-lst-time>3h</span>
+          </div>
+          <p data-lst-body>
+            Just published a deep dive on Chrome Manifest V3 content script isolation and why zero-network local DOM parsers are the cleanest way to build privacy-preserving browser themes.
+          </p>
+          <div class="mock-meta">
+            <span data-lst-likes>289</span> likes · <span data-lst-comments>21</span> comments
+          </div>
+          <button data-lst-like-btn aria-pressed="true">Like</button>
+        </article>
+      </section>
+
+      <section id="mock-jobs-list">
+        <h2>LinkedIn Jobs (Mock DOM)</h2>
+
+        <div class="mock-card" data-lst-job="40194821" data-occludable-job-id="40194821" data-lst-selected="true">
+          <h3><a data-lst-job-url href="/jobs/view/40194821/"><span data-lst-job-title>Senior TypeScript / Systems Engineer</span></a></h3>
+          <div class="mock-meta">
+            <span data-lst-job-company>Linearity Labs</span> ·
+            <span data-lst-job-location>Remote (Global)</span> ·
+            <span data-lst-job-salary>$175k–$210k</span> ·
+            <span data-lst-job-time>2h ago</span> · Easy Apply
+          </div>
+          <div class="mock-desc" data-lst-job-desc>
+About the role:
+You will build low-latency local-first sync engines and browser tooling in TypeScript and Rust.
+
+Requirements:
+- 5+ years shipping production TypeScript or systems software
+- Strong grasp of DOM internals, state machines, and performance profiling
+- Async-first communication; minimal meetings
+
+Compensation:
+$175,000 – $210,000 base + meaningful equity + full remote stipend.
+          </div>
+        </div>
+
+        <div class="mock-card" data-lst-job="40195104" data-occludable-job-id="40195104">
+          <h3><a data-lst-job-url href="/jobs/view/40195104/"><span data-lst-job-title>Staff Security Engineer (AppSec)</span></a></h3>
+          <div class="mock-meta">
+            <span data-lst-job-company>Vanguard Cloud</span> ·
+            <span data-lst-job-location>Singapore / Hybrid</span> ·
+            <span data-lst-job-salary>$190k–$235k</span> ·
+            <span data-lst-job-time>5h ago</span>
+          </div>
+          <div class="mock-desc" data-lst-job-desc>
+About the role:
+Lead parser differential fuzzing, sandboxing reviews, and internal vulnerability research across our edge runtime.
+
+What you'll work on:
+- Threat modeling and static/dynamic analysis pipelines
+- Hardening multi-tenant isolate boundaries
+- Collaborating directly with core runtime engineers
+          </div>
+        </div>
+
+        <div class="mock-card" data-lst-job="40196390" data-occludable-job-id="40196390">
+          <h3><a data-lst-job-url href="/jobs/view/40196390/"><span data-lst-job-title>Founding Product Engineer</span></a></h3>
+          <div class="mock-meta">
+            <span data-lst-job-company>Stealth DevTools Co</span> ·
+            <span data-lst-job-location>San Francisco / Remote</span> ·
+            <span data-lst-job-salary>$165k–$195k + 1.2%</span> ·
+            <span data-lst-job-time>1d ago</span> · Easy Apply
+          </div>
+          <div class="mock-desc" data-lst-job-desc>
+About the role:
+We are a 4-person team building next-generation developer workflows. High autonomy, zero bureaucracy, ship daily.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

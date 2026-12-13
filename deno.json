@@ -1,0 +1,11 @@
+{
+  "tasks": {
+    "check": "deno check src/types.ts src/html.ts src/boss-data.ts src/linkedin-parser.ts src/slack-ui.ts src/boot.ts src/content.ts src/background.ts src/popup.ts src/demo.ts scripts/build.ts tests/parser_test.ts",
+    "test": "deno test --allow-read tests/",
+    "build": "deno run --allow-run --allow-read --allow-write scripts/build.ts"
+  },
+  "compilerOptions": {
+    "lib": ["deno.ns", "dom", "dom.iterable", "esnext"],
+    "strict": true
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkedIn Slack Theme</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="pop-header">
+      <div class="pop-logo">#</div>
+      <div>
+        <h1>LinkedIn Slack Theme</h1>
+        <p>100% local · Zero network requests</p>
+      </div>
+    </div>
+
+    <div class="pop-group">
+      <label class="pop-row">
+        <span>Enable Slack Camouflage</span>
+        <input id="enabled" type="checkbox" />
+      </label>
+
+      <label class="pop-row">
+        <span>Theme</span>
+        <select id="theme">
+          <option value="dark">Slack Dark</option>
+          <option value="light">Slack Aubergine (Light)</option>
+        </select>
+      </label>
+
+      <label class="pop-row">
+        <span>Media Privacy</span>
+        <select id="mediaMode">
+          <option value="collapse">Collapse as File Chip</option>
+          <option value="blur">Blur Until Hover</option>
+          <option value="show">Show Normally</option>
+        </select>
+      </label>
+
+      <label class="pop-row">
+        <span>Tab Title &amp; Favicon Disguise</span>
+        <input id="tabCamouflage" type="checkbox" />
+      </label>
+
+      <label class="pop-row">
+        <span>Esc Boss Key (#standup)</span>
+        <input id="bossKeyEnabled" type="checkbox" />
+      </label>
+
+      <label class="pop-col">
+        <span>Workspace Name</span>
+        <input id="workspaceName" type="text" placeholder="Acme Engineering" />
+      </label>
+    </div>
+
+    <button id="bossBtn" class="pop-btn">Instant Boss Key (#standup)</button>
+    <script src="popup.js"></script>
+  </body>
+</html>
